@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kareem Khan · Portfolio</title>
+<meta name="description" content="Kareem Khan, aspiring solutions architect in Johannesburg. Projects, certifications and experience, opened in an editor.">
+<meta property="og:title" content="Kareem Khan · Portfolio">
+<meta property="og:description" content="Aspiring solutions architect in Johannesburg. Projects, certifications and experience.">
+<meta name="theme-color" content="#151821">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23151821'/%3E%3Ctext x='10' y='44' font-family='monospace' font-size='34' font-weight='700' fill='%236fe08a'%3EK_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a vim-style splash that opens into an editor — file tree left, buffer right, statusline + command line pinned below */
+:root {
+  --bg: #151821;        /* ink, slight blue bias */
+  --panel: #1b1f2b;
+  --line: #262b3a;
+  --fg: #d7d3c8;        /* warm paper text */
+  --dim: #7a7f90;
+  --accent: #f2b25c;    /* amber cursor */
+  --kw: #e98a7a;        /* coral keywords */
+  --str: #a9c79a;       /* sage strings */
+  --num: #8fb4e6;       /* sky numbers */
+  --cm: #646a7c;        /* comments */
+  --sel: rgba(242,178,92,.12);
+  --hack: #6fe08a;      /* terminal green for the decrypt */
+  --hack-glow: rgba(111,224,138,.45);
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.app[data-palette="paper"] {
+  --bg: #f3f0e8; --panel: #ebe7dc; --line: #d9d3c4; --fg: #2b2a33; --dim: #77737f;
+  --accent: #b5651d; --kw: #b23a48; --str: #4f7a3a; --num: #2f5d9b; --cm: #9a958a;
+  --sel: rgba(181,101,29,.12); --hack: #1d7a3c; --hack-glow: rgba(29,122,60,.18); color-scheme: light;
+}
+.app[data-palette="highveld"] {
+  --bg: #1d1712; --panel: #241d17; --line: #362b21; --fg: #ecdcc6; --dim: #9a8873;
+  --accent: #e3a14a; --kw: #d97757; --str: #b7c48a; --num: #d6b26a; --cm: #7a6a59;
+  --sel: rgba(227,161,74,.14); --hack: #8fdc6e; --hack-glow: rgba(143,220,110,.4); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: #151821; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.app {
+  min-height: 100%;
+  background: var(--bg); color: var(--fg);
+  font: 400 14px/1.65 var(--font-mono);
+  display: flex; flex-direction: column;
+  transition: background .25s, color .25s;
+}
+a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted currentColor; }
+a:hover { border-bottom-style: solid; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- splash ---------- */
+.splash { position: relative; flex: 1; display: flex; align-items: center; padding: 48px 20px; overflow: hidden; min-height: 520px; }
+.splash canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; pointer-events: none; }
+.splash-inner { position: relative; max-width: 760px; margin: 0 auto; width: 100%; display: grid; gap: 22px; }
+.prompt { color: var(--dim); font-size: 13px; }
+.prompt b { color: var(--str); font-weight: 400; }
+.name {
+  margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 300;
+  font-size: clamp(48px, 11vw, 112px); line-height: .95; letter-spacing: -.02em; text-wrap: balance;
+  color: var(--hack); text-shadow: 0 0 18px var(--hack-glow); min-height: .95em;
+}
+.name em { font-weight: 500; font-style: italic; }
+.name.counting, .name.scrambling { font-family: var(--font-mono); font-style: normal; font-weight: 700; letter-spacing: 0; }
+.name.counting { font-size: clamp(56px, 13vw, 128px); }
+.tagline { font-size: clamp(14px, 2.4vw, 17px); color: var(--fg); min-height: 1.7em; }
+.tagline .c { color: var(--hack); text-shadow: 0 0 10px var(--hack-glow); }
+.cursor { display: inline-block; width: .6em; height: 1.15em; background: var(--hack); vertical-align: -.2em; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--dim); font-size: 13px; }
+.facts span::before { content: "· "; color: var(--accent); }
+.facts span:first-child::before { content: ""; }
+.avail { display: inline-flex; align-items: center; gap: 8px; justify-self: start; font-size: 12.5px; color: var(--hack); border: 1px solid var(--hack); padding: 5px 10px; border-radius: 2px; }
+.avail .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hack); box-shadow: 0 0 8px var(--hack-glow); animation: blink 2s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .avail .dot { animation: none; } }
+.enter-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.enter {
+  border: 1px solid var(--accent); color: var(--accent); padding: 10px 18px; border-radius: 2px;
+  transition: background .15s, color .15s;
+}
+.enter:hover, .enter:focus-visible { background: var(--accent); color: var(--bg); }
+.hint { color: var(--dim); font-size: 12px; }
+.hint kbd { font: inherit; color: var(--fg); border: 1px solid var(--line); padding: 0 5px; border-radius: 2px; }
+
+/* ---------- editor ---------- */
+.editor { flex: 1; display: grid; grid-template-columns: 240px minmax(0, 1fr); min-height: 0; }
+.tree { background: var(--panel); border-right: 1px solid var(--line); padding-block: 14px; font-size: 13px; overflow-y: auto; }
+.tree h2 { margin: 0 16px 10px; font: 600 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .12em; color: var(--dim); }
+.tree ul { list-style: none; margin: 0; padding: 0; }
+.tree .dir { padding: 4px 16px; color: var(--dim); }
+.tree .dir::before { content: "▾ "; }
+.tree button { display: flex; width: 100%; text-align: left; padding: 4px 16px 4px 32px; gap: 8px; align-items: baseline; }
+.tree button .ext { color: var(--dim); }
+.tree button:hover { background: var(--sel); }
+.tree button[aria-current="true"] { background: var(--sel); color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
+.tree .root > li > button { padding-left: 16px; }
+
+.buffer { min-width: 0; display: flex; flex-direction: column; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); background: var(--panel); overflow-x: auto; }
+.tabs span { padding: 8px 16px; font-size: 12.5px; border-right: 1px solid var(--line); background: var(--bg); color: var(--fg); white-space: nowrap; }
+.tabs span i { color: var(--accent); font-style: normal; margin-right: 6px; }
+.code { flex: 1; overflow-x: auto; padding-block: 18px; }
+.code ol { margin: 0; padding: 0; list-style: none; counter-reset: ln; min-width: min-content; }
+.code li { counter-increment: ln; display: grid; grid-template-columns: 4.2em 1fr; padding-right: 20px; white-space: pre-wrap; }
+.code li::before { content: counter(ln); color: var(--cm); text-align: right; padding-right: 1.4em; user-select: none; font-variant-numeric: tabular-nums; }
+.code li.cur { background: var(--sel); }
+.code li.cur::before { color: var(--accent); }
+.k { color: var(--kw); } .s { color: var(--str); } .n { color: var(--num); } .cm { color: var(--cm); font-style: italic; }
+.h { color: var(--accent); font-weight: 700; } .t { color: var(--dim); }
+.todo { color: var(--bg); background: var(--accent); padding: 0 4px; font-style: normal; }
+/* markdown preview (about.md) */
+.preview { padding: 32px 36px 40px; max-width: 64ch; font-family: var(--font-body); font-size: 15.5px; line-height: 1.7; }
+.preview .eyebrow { margin: 0 0 14px; font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--dim); }
+.preview h1 { margin: 0 0 14px; font: italic 300 clamp(34px, 6vw, 48px)/1.05 var(--font-display); color: var(--hack); text-shadow: 0 0 14px var(--hack-glow); text-wrap: balance; }
+.preview .lede { margin: 0; font-size: 17px; color: var(--fg); }
+.preview h2 { margin: 30px 0 10px; font: 600 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .14em; color: var(--accent); }
+.preview ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.preview li { display: grid; grid-template-columns: 18px 1fr; }
+.preview li::before { content: "›"; color: var(--accent); font-family: var(--font-mono); }
+.preview p { margin: 0; }
+.preview .done { font: 600 10.5px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--hack); border: 1px solid currentColor; padding: 2px 6px; border-radius: 2px; margin-left: 6px; vertical-align: 2px; }
+.preview .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.extlink { font: 500 13px/1 var(--font-mono); color: var(--fg); border: 1px solid var(--line); padding: 9px 14px; border-radius: 2px; transition: border-color .15s, color .15s; }
+.extlink:hover, .extlink:focus-visible { border-color: var(--accent); color: var(--accent); border-bottom-style: solid; }
+.tabs .pv { color: var(--dim); margin-left: 8px; }
+.preview code { font-family: var(--font-mono); font-size: .86em; color: var(--accent); }
+.preview .stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.preview .stats span { font: 400 12px/1 var(--font-mono); color: var(--dim); border: 1px solid var(--line); padding: 7px 10px; border-radius: 2px; }
+.preview .stats b { color: var(--hack); font-weight: 600; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.preview .flow { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0; }
+.preview .flow li { counter-increment: step; display: grid; grid-template-columns: 34px 6.5em 1fr; gap: 0 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.preview .flow li:last-child { border-bottom: 1px solid var(--line); }
+.preview .flow li::before { content: counter(step, decimal-leading-zero); color: var(--accent); font: 500 12px/1.9 var(--font-mono); }
+.preview .flow b { font: 600 12.5px/1.9 var(--font-mono); color: var(--fg); text-transform: lowercase; }
+.preview .stack { display: grid; grid-template-columns: 7em 1fr; gap: 6px 14px; margin: 0; }
+.preview .stack dt { font: 500 12px/1.9 var(--font-mono); color: var(--dim); text-transform: lowercase; }
+.preview .stack dd { margin: 0; }
+@media (max-width: 560px) {
+  .preview { padding: 24px 16px 32px; }
+  .preview .flow li { grid-template-columns: 30px 1fr; }
+  .preview .flow li span { grid-column: 2; }
+  .preview .stack { grid-template-columns: 1fr; gap: 0; }
+  .preview .stack dd { margin-bottom: 8px; }
+}
+.copy { color: var(--accent); border: 1px solid var(--line); padding: 0 6px; margin-left: 8px; font-size: 12px; border-radius: 2px; }
+.copy:hover { border-color: var(--accent); }
+
+/* ---------- statusline + cmdline ---------- */
+.status { display: flex; align-items: stretch; font-size: 12px; background: var(--panel); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.status .mode { background: var(--accent); color: var(--bg); font-weight: 700; padding: 3px 12px; letter-spacing: .06em; }
+.status .mode.cmd { background: var(--kw); }
+.status .file { padding: 3px 12px; color: var(--fg); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status .grow { flex: 1; }
+.status .meta { padding: 3px 12px; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cmdline { display: flex; align-items: center; gap: 4px; padding: 4px 12px; font-size: 13px; background: var(--bg); min-height: 30px; }
+.cmdline label { color: var(--accent); }
+.cmdline input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--fg); font: inherit; outline: none; }
+.cmdline .msg { color: var(--dim); }
+.cmdline .msg.err { color: var(--kw); }
+
+@media (max-width: 720px) {
+  .editor { grid-template-columns: 1fr; }
+  .tree { border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 0 6px; overflow-x: auto; }
+  .tree h2, .tree .dir { display: none; }
+  .tree ul, .tree .root { display: flex; flex-wrap: nowrap; }
+  .tree li { flex: none; }
+  .tree .root > li { display: contents; }
+  .tree button, .tree .root > li > button { padding: 6px 12px; white-space: nowrap; }
+  .tree button[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--accent); }
+  .code li { grid-template-columns: 2.8em 1fr; padding-right: 16px; }
+  .code li::before { padding-right: .9em; }
+  .status .meta.opt { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  .app { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="app" id="app" data-palette="ink">
+  <section class="splash" id="splash" aria-label="Intro">
+    <canvas id="wall" aria-hidden="true"></canvas>
+    <div class="splash-inner">
+      <div class="prompt"><b>kareem@jhb</b>:~$ whoami</div>
+      <h1 class="name" aria-label="Kareem Khan">Kareem <em>Khan</em></h1>
+      <div class="tagline" id="tagline"><span class="c">// aspiring solutions architect · systems that hold up.</span><span class="cursor" aria-hidden="true"></span></div>
+      <div class="facts" aria-label="Strengths">
+        <span>Hard-working</span>
+        <span>Detail-oriented</span>
+        <span>Problem solving</span>
+        <span>Innovative</span>
+      </div>
+      <div class="avail"><span class="dot" aria-hidden="true"></span>Open to work · available now</div>
+      <div class="enter-row">
+        <button class="enter" id="enterBtn">open ~/kareem ↩</button>
+        <a class="extlink" id="spLi" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="extlink" id="spGh" href="#" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <span class="hint">press <kbd>Enter</kbd> to open · inside, try <kbd>:help</kbd></span>
+    </div>
+  </section>
+
+  <main class="editor" id="editor" hidden>
+    <nav class="tree" aria-label="Files">
+      <h2>Explorer</h2>
+      <ul class="root" id="tree"></ul>
+    </nav>
+    <section class="buffer" aria-live="polite">
+      <div class="tabs"><span id="tab"><i>●</i>about.md</span></div>
+      <div class="code"><ol id="code"></ol><article class="preview" id="preview" hidden></article></div>
+    </section>
+  </main>
+
+  <footer id="chrome">
+    <div class="status">
+      <span class="mode" id="mode">NORMAL</span>
+      <span class="file" id="sfile">~/kareem</span>
+      <span class="grow"></span>
+      <span class="meta opt" id="spos"></span>
+      <span class="meta" id="clock">SAST --:--</span>
+    </div>
+    <form class="cmdline" id="cmdform" autocomplete="off">
+      <label for="cmd">:</label>
+      <input id="cmd" type="text" spellcheck="false" placeholder="help · about · projects · certs · contact · theme · q" aria-label="Command">
+      <span class="msg" id="msg"></span>
+    </form>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // ---- your profile links ----
+  const LINKS = {
+    linkedin: "https://www.linkedin.com/in/kareem-khan-015003283/",
+    github: "https://github.com/Kareemao"
+  };
+  const ext = (url, label) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`;
+
+  // ---- helpers for hand-highlighted lines ----
+  const k = s => `<span class="k">${s}</span>`, s = x => `<span class="s">${x}</span>`,
+        n = x => `<span class="n">${x}</span>`, c = x => `<span class="cm">${x}</span>`,
+        h = x => `<span class="h">${x}</span>`, t = x => `<span class="t">${x}</span>`,
+        todo = x => `<span class="todo">TODO</span> ${c(x)}`;
+
+  const FILES = [
+    { id: "about", name: "about", ext: ".md", lines: [""], html: `
+      <p class="eyebrow">Johannesburg · UTC+2</p>
+      <h1>Kareem Khan</h1>
+      <p class="lede">Software engineering graduate working toward solutions architecture. I like designing systems end to end: where the data lives, how it moves, and what happens when something fails.</p>
+      <h2>Now</h2>
+      <ul>
+        <li><span>Open to work and available to start immediately</span></li>
+        <li><span>Oracle Database Administration I (1Z0-082)<span class="done">Certified</span></span></li>
+        <li><span>Studying for Huawei Cloud HCCDP – Solution Architectures</span></li>
+        <li><span>Building an FPL analytics pipeline in Python and Power BI</span></li>
+      </ul>
+      <h2>Looking for</h2>
+      <p>Junior solutions architect roles in Johannesburg or remote. I'm available now.</p>
+      <div class="links">
+        <button class="extlink" type="button" data-copy="ktkhan01@gmail.com">ktkhan01@gmail.com · copy</button>
+        <a class="extlink" href="${LINKS.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="extlink" href="${LINKS.github}" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>` },
+    { dir: "projects", files: [
+      { id: "fpl", name: "fpl-dashboard", ext: ".py", lines: [
+        s('"""'),
+        s("FPL Analytics — Fantasy Premier League decision dashboard."),
+        s(""),
+        s("Python pipeline over the official FPL API, modelled as a"),
+        s("star schema and served to a Power BI front end."),
+        s('"""'),
+        "",
+        k("STACK") + " = [" + s('"Python"') + ", " + s('"pytest"') + ", " + s('"Power BI"') + ", " + s('"PowerShell"') + "]",
+        k("OUTPUTS") + " = [" + s('"player ratings"') + ", " + s('"value scores"') + ",",
+        "           " + s('"differentials"') + ", " + s('"captaincy picks"') + ", " + s('"projected points"') + "]",
+        "",
+        c("# modules — written, debugged, verified"),
+        k("MODULES") + " = {",
+        "  " + s('"config.py"') + ":         " + s('"position-specific rating profiles, validated at import"') + ",",
+        "  " + s('"normalise.py"') + ":      " + s('"percentile ranks, shrinkage, weighted component scores"') + ",",
+        "  " + s('"provenance.py"') + ":     " + s('"cold-start priors for promoted clubs & new signings"') + ",",
+        "  " + s('"transform_data.py"') + ": " + s('"as-of-gameweek features with a leakage assertion"') + ",",
+        "  " + s('"load_historical.py"') + ":" + s('"multi-season archive ingestion"') + ",",
+        "  " + s('"derive_bounds.py"') + ":  " + s('"empirical bounds, cohort-aware shrinkage"') + ",",
+        "}",
+        "",
+        k("TESTS_PASSING") + " = " + n("31") + "  " + c("# pytest suite"),
+        k("STATUS") + " = " + s('"in progress — historical backfill, then scores.py"'),
+        "",
+        todo("add repo link + a dashboard screenshot")
+      ]},
+      { id: "tender", name: "tender-fill-tool", ext: ".md", lines: [""], html: `
+        <p class="eyebrow">RiscTec · internship · pilot v1.0.0</p>
+        <h1>RiscTec Tender Fill Tool</h1>
+        <p class="lede">A local web app that drafts South African government tender documents (SBD forms and RFBs). Upload a blank tender or pick one from the eTenders feed, and it fills in what it knows, flags what it doesn't, and scores how complete the bid is.</p>
+        <div class="stats">
+          <span><b>v1.0.0</b> working pilot</span>
+          <span><b>~4,200</b> lines of code</span>
+          <span><b>1</b> real tender filled</span>
+        </div>
+
+        <h2>Pipeline</h2>
+        <ol class="flow">
+          <li><b>Ingest</b><span>Blank tender uploaded as PDF or Word, or picked from the eTenders feed. Word files are converted to PDF first.</span></li>
+          <li><b>Read</b><span>Text and layout extracted with <code>pdf-parse</code> and <code>pdfjs-dist</code>.</span></li>
+          <li><b>Fill</b><span>Company, director and declaration details matched from a fixed reference library.</span></li>
+          <li><b>Extract</b><span>Claude pulls out the RFB number and closing date.</span></li>
+          <li><b>Flag</b><span>Attachments (Tax Clearance, B-BBEE), wet signatures, OEM/OSM letters and any low-confidence field are marked for a person.</span></li>
+          <li><b>Score</b><span>Checked against a standard criteria checklist, with a completion percentage.</span></li>
+          <li><b>Output</b><span>Values written straight into fillable PDFs with <code>pdf-lib</code>, plus a companion Fill Sheet PDF built with <code>pdfkit</code>.</span></li>
+        </ol>
+
+        <h2>eTenders feed</h2>
+        <p>Pulls open tenders from etenders.gov.za, caches them locally, and ranks them against RiscTec's interests so relevant bids surface first.</p>
+
+        <h2>Stack</h2>
+        <dl class="stack">
+          <dt>Backend</dt><dd>Node.js 18+, Express 5, Multer for uploads</dd>
+          <dt>PDF</dt><dd>pdf-parse, pdfjs-dist, pdf-lib, pdfkit</dd>
+          <dt>Word</dt><dd>Converted through local Microsoft Word (Windows)</dd>
+          <dt>AI</dt><dd>Anthropic Claude API, optional; degrades to "Not detected" without a key</dd>
+          <dt>Frontend</dt><dd>Plain HTML and JavaScript, no framework</dd>
+          <dt>Data</dt><dd>Local JSON cache, no database</dd>
+        </dl>
+
+        <h2>Design decisions</h2>
+        <ul>
+          <li><span>A drafting assistant, not an auto-submit tool. A person reviews everything before a bid goes out.</span></li>
+          <li><span>It never guesses. Anything it isn't confident about is flagged instead of filled.</span></li>
+          <li><span>The AI step is optional, so the core fill still works offline and without an API key.</span></li>
+          <li><span>Single user on a local machine, so no login and no database to run.</span></li>
+        </ul>
+
+        <h2>Known limits &amp; next steps</h2>
+        <ul>
+          <li><span>Direct PDF filling needs truly fillable forms with matching field names.</span></li>
+          <li><span>Field detection is keyword-based and tuned to SITA-style SBD forms.</span></li>
+          <li><span>The OEM/OSM flag can misfire, for example on a glossary.</span></li>
+          <li><span>Scanned PDFs can't be read yet.</span></li>
+          <li><span>Next: test on more tender templates and refine the field patterns.</span></li>
+        </ul>` },
+      { id: "wecommerce", name: "wecommerce", ext: ".md", lines: [""], html: `
+        <p class="eyebrow">Personal project · PHP · MySQL</p>
+        <h1>WeCommerce</h1>
+        <p class="lede">A multi-role online marketplace where buyers shop, sellers list their own products, and an admin keeps users and listings in check. Built from scratch in PHP without a framework.</p>
+        <div class="stats">
+          <span><b>3</b> user roles</span>
+          <span><b>2</b> MySQL databases</span>
+          <span><b>0</b> frameworks</span>
+        </div>
+
+        <h2>Who can do what</h2>
+        <dl class="stack">
+          <dt>Buyer</dt><dd>Browse listings, open product details, manage a cart with quantity updates and VAT-inclusive totals, and message sellers</dd>
+          <dt>Seller</dt><dd>A seller home page to list new products and edit existing ones</dd>
+          <dt>Admin</dt><dd>A protected dashboard showing every user and product, with edit and delete actions</dd>
+        </dl>
+
+        <h2>How it's built</h2>
+        <ul>
+          <li><span>Server-rendered PHP pages, with sessions handling login state, roles and the cart.</span></li>
+          <li><span>Users and products are kept in separate MySQL databases.</span></li>
+          <li><span>Role checks run before any admin data loads, and output is escaped with <code>htmlspecialchars()</code>.</span></li>
+          <li><span>Vanilla JavaScript for the login/register switch, mobile menu and the chat interface.</span></li>
+          <li><span>Separate stylesheets for the storefront, seller area and messaging.</span></li>
+        </ul>
+
+        <h2>Stack</h2>
+        <dl class="stack">
+          <dt>Backend</dt><dd>PHP, sessions</dd>
+          <dt>Data</dt><dd>MySQL</dd>
+          <dt>Frontend</dt><dd>HTML, CSS, vanilla JavaScript</dd>
+        </dl>
+
+        <h2>Next steps</h2>
+        <ul>
+          <li><span>Connect checkout to a real order flow and payment.</span></li>
+          <li><span>Wire the messaging interface to the server so conversations persist.</span></li>
+          <li><span>Split the code into buyer, seller and admin folders.</span></li>
+        </ul>
+
+        <div class="links">
+          <a class="extlink" href="https://github.com/kareemao/WeCommerce" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>` }
+    ]},
+    { id: "certs", name: "certs", ext: ".yaml", lines: [
+      c("# certifications"),
+      "",
+      k("- name") + ": " + s("Oracle Database Administration I"),
+      "  " + k("code") + ": " + s("1Z0-082"),
+      "  " + k("vendor") + ": " + s("Oracle"),
+      "  " + k("status") + ": " + s("certified ✓"),
+      "",
+      k("- name") + ": " + s("HCCDP – Solution Architectures"),
+      "  " + k("vendor") + ": " + s("Huawei Cloud"),
+      "  " + k("covers") + ": [compute, storage, network, database, security,",
+      "           O&amp;M, HA/DR, distributed architecture, containers]",
+      "  " + k("exam") + ": " + s("theory + hands-on lab, 180 min"),
+      "  " + k("status") + ": " + s("studying")
+    ]},
+    { id: "experience", name: "experience", ext: ".log", lines: [
+      t("[") + n("2026-06") + t(" → 2026-12]") + " " + k("RiscTec") + "      Intern",
+      t("                          ") + c("built the Tender Fill Tool (Node.js, PDF automation, Claude API)"),
+      t("[") + n("2026-01") + t(" → 2026-06]") + " " + k("RedMPS") + "       Full-time learnership",
+      t("[") + n("2022-01") + t(" → 2025-12]") + " " + k("Eduvos") + "       BSc IT, Computer Software Engineering",
+      "",
+      c("# skills: Python · SQL / Oracle · Power BI · pytest · PowerShell · cloud architecture")
+    ]},
+    { id: "contact", name: "contact", ext: ".sh", lines: [
+      c("#!/usr/bin/env bash"),
+      c("# reach me"),
+      "",
+      k("EMAIL") + "=" + s('"ktkhan01@gmail.com"') + '<button class="copy" type="button" data-copy="ktkhan01@gmail.com">copy</button>',
+      k("LINKEDIN") + "=" + s('"' + ext(LINKS.linkedin, LINKS.linkedin.replace(/^https:\/\/(www\.)?/, "")) + '"'),
+      k("GITHUB") + "=" + s('"' + ext(LINKS.github, LINKS.github.replace(/^https:\/\//, "")) + '"'),
+      k("LOCATION") + "=" + s('"Johannesburg, ZA (SAST, UTC+2)"'),
+      "",
+      k("echo") + " " + s('"Open to work. Available now for junior solutions architect roles."')
+    ]}
+  ];
+
+  // flatten for lookup / navigation
+  const flat = [];
+  FILES.forEach(f => f.dir ? f.files.forEach(x => flat.push(Object.assign({ path: f.dir + "/" }, x))) : flat.push(Object.assign({ path: "" }, f)));
+
+  const $ = id => document.getElementById(id);
+  const app = $("app"), splash = $("splash"), editor = $("editor"), tree = $("tree"),
+        code = $("code"), preview = $("preview"), tab = $("tab"), sfile = $("sfile"), spos = $("spos"),
+        cmd = $("cmd"), msg = $("msg"), mode = $("mode");
+  let current = flat[0], curLine = 0;
+  $("spLi").href = LINKS.linkedin; $("spGh").href = LINKS.github;
+  // copy buttons (email)
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    const val = b.dataset.copy, orig = b.textContent;
+    const done = ok => { b.textContent = ok ? "copied ✓" : val; setTimeout(() => b.textContent = orig, 1600); };
+    try { navigator.clipboard.writeText(val).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+  });
+
+  // ---- tree ----
+  function btn(f) {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.id = f.id;
+    b.innerHTML = `<span>${f.name}<span class="ext">${f.ext}</span></span>`;
+    b.addEventListener("click", () => open(f.id));
+    const li = document.createElement("li"); li.appendChild(b); return li;
+  }
+  FILES.forEach(f => {
+    if (f.dir) {
+      const li = document.createElement("li");
+      li.innerHTML = `<div class="dir">${f.dir}/</div>`;
+      const ul = document.createElement("ul");
+      f.files.forEach(x => ul.appendChild(btn(flat.find(y => y.id === x.id))));
+      li.appendChild(ul); tree.appendChild(li);
+    } else tree.appendChild(btn(flat.find(y => y.id === f.id)));
+  });
+
+  function render() {
+    const pv = !!current.html;
+    code.hidden = pv; preview.hidden = !pv;
+    if (pv) preview.innerHTML = current.html;
+    else code.innerHTML = current.lines.map((l, i) => `<li class="${i === curLine ? "cur" : ""}">${l || " "}</li>`).join("");
+    tab.innerHTML = `<i>●</i>${current.name}${current.ext}${pv ? '<span class="pv">preview</span>' : ""}`;
+    sfile.textContent = `~/kareem/${current.path}${current.name}${current.ext}`;
+    spos.textContent = pv ? "preview" : `${curLine + 1}:1  ${current.lines.length}L`;
+    tree.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", b.dataset.id === current.id));
+  }
+  function open(id) {
+    const f = flat.find(x => x.id === id); if (!f) return false;
+    current = f; curLine = 0; showEditor(); render(); return true;
+  }
+  function showEditor() { splash.hidden = true; editor.hidden = false; }
+  function showSplash() { editor.hidden = true; splash.hidden = false; $("enterBtn").focus(); intro(); }
+
+  // ---- commands ----
+  const PALETTES = ["ink", "highveld", "paper"];
+  function say(text, err) { msg.textContent = text; msg.className = "msg" + (err ? " err" : ""); }
+  function run(raw) {
+    const c = raw.trim().replace(/^:/, "").toLowerCase();
+    if (!c) return;
+    const map = { about: "about", projects: "fpl", fpl: "fpl", tender: "tender", wecommerce: "wecommerce", certs: "certs",
+                  experience: "experience", cv: "experience", contact: "contact" };
+    if (map[c]) { open(map[c]); say(""); return; }
+    if (c === "theme") {
+      const next = PALETTES[(PALETTES.indexOf(app.dataset.palette) + 1) % PALETTES.length];
+      app.dataset.palette = next; document.body.style.background = getComputedStyle(app).getPropertyValue("--bg");
+      try { localStorage.setItem("kk-palette", next); } catch (e) {}
+      say("theme → " + next); return;
+    }
+    if (c === "q" || c === "q!" || c === "wq") { showSplash(); say(""); return; }
+    if (c === "help" || c === "h") { say("about · projects · tender · wecommerce · certs · experience · contact · theme · q   (j/k to scroll)"); return; }
+    say("E492: Not an editor command: " + c + "  — try :help", true);
+  }
+  $("cmdform").addEventListener("submit", e => { e.preventDefault(); run(cmd.value); cmd.value = ""; mode.textContent = "NORMAL"; mode.classList.remove("cmd"); cmd.blur(); });
+  cmd.addEventListener("focus", () => { mode.textContent = "COMMAND"; mode.classList.add("cmd"); });
+  cmd.addEventListener("blur", () => { mode.textContent = "NORMAL"; mode.classList.remove("cmd"); });
+  $("enterBtn").addEventListener("click", () => open(current.id));
+
+  document.addEventListener("keydown", e => {
+    if (document.activeElement === cmd) { if (e.key === "Escape") cmd.blur(); return; }
+    if (e.key === ":") { e.preventDefault(); cmd.focus(); return; }
+    if (!splash.hidden) { if (e.key === "Enter" && document.activeElement.tagName !== "BUTTON") open(current.id); return; }
+    const i = flat.indexOf(current);
+    if (e.key === "j" || e.key === "ArrowDown" && e.altKey) { curLine = Math.min(curLine + 1, current.lines.length - 1); render(); }
+    else if (e.key === "k") { curLine = Math.max(curLine - 1, 0); render(); }
+    else if (e.key === "J" || e.key === "]") { current = flat[(i + 1) % flat.length]; curLine = 0; render(); }
+    else if (e.key === "K" || e.key === "[") { current = flat[(i - 1 + flat.length) % flat.length]; curLine = 0; render(); }
+  });
+
+  // ---- restore palette, deep link ----
+  try { const p = localStorage.getItem("kk-palette"); if (p && PALETTES.includes(p)) app.dataset.palette = p; } catch (e) {}
+  document.body.style.background = getComputedStyle(app).getPropertyValue("--bg");
+  const hash = (location.hash || "").slice(1);
+  if (hash && !/^q/.test(hash)) run(hash);
+  render();
+
+  // ---- SAST clock ----
+  function tick() {
+    try {
+      $("clock").textContent = "SAST " + new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Johannesburg", hour: "2-digit", minute: "2-digit" }).format(new Date());
+    } catch (e) {}
+  }
+  tick(); setInterval(tick, 30000);
+
+  // ---- movie-hacker intro: 3-2-1 countdown, then name + tagline decrypt in green ----
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lines = ["// aspiring solutions architect · systems that hold up.", "// compute, storage, network, data — and how they fit.", "// open to work · available now.","// building in Johannesburg, UTC+2."];
+  const tagSpan = $("tagline").querySelector(".c");
+  const nameEl = document.querySelector(".name"), promptEl = document.querySelector(".prompt");
+  const GLYPHS = "01#%&$@<>/\\{}[]=+*?ABCDEF";
+  const rnd = () => GLYPHS[Math.random() * GLYPHS.length | 0];
+  function decrypt(text, ms, paint, done) {
+    const t0 = performance.now();
+    (function frame(now) {
+      const p = Math.min((now - t0) / ms, 1); let out = "";
+      for (let i = 0; i < text.length; i++) out += (text[i] === " " || p >= (i + 1) / text.length) ? text[i] : rnd();
+      paint(out);
+      if (p < 1) requestAnimationFrame(frame); else if (done) done();
+    })(t0);
+  }
+  let rot = null, runId = 0;
+  function startRotate() {
+    let li = 0;
+    rot = setInterval(() => { li = (li + 1) % lines.length; decrypt(lines[li], 600, x => tagSpan.textContent = x); }, 3800);
+  }
+  function intro() {
+    if (reduce) return;
+    const id = ++runId; clearInterval(rot);
+    promptEl.innerHTML = '<b>kareem@jhb</b>:~$ ./whoami --decrypt';
+    tagSpan.textContent = "> establishing secure connection...";
+    nameEl.className = "name counting";
+    let n = 3; nameEl.textContent = n;
+    const step = () => {
+      if (id !== runId) return;
+      if (--n > 0) { nameEl.textContent = n; setTimeout(step, 1100); return; }
+      nameEl.className = "name scrambling";
+      tagSpan.textContent = "> access granted";
+      decrypt("Kareem Khan", 900, x => nameEl.textContent = x, () => {
+        if (id !== runId) return;
+        nameEl.className = "name"; nameEl.innerHTML = "Kareem <em>Khan</em>";
+        decrypt(lines[0], 650, x => tagSpan.textContent = x);
+        startRotate();
+      });
+    };
+    setTimeout(step, 1100);
+  }
+  intro();
+
+  // ---- background wall of code ----
+  const cv = $("wall"), ctx = cv.getContext("2d");
+  const snippets = [
+    "def percentile_rank(x, cohort):", "assert not leakage(gw)", "SELECT * FROM fact_player_gw;",
+    "from normalise import shrink", "pytest -q  # 31 passed", "captaincy = rank(xpts * fixture)",
+    "CREATE TABLESPACE users_ts;", "ALTER DATABASE OPEN;", "vpc → subnet → ecs → rds", "snapshot_ts = now()",
+    "priors = cohort_priors(promoted)", "value = pts / price", "SHOW PARAMETER sga_target;", "dim_team ⟶ fact_fixture"
+  ];
+  let rows = [], W = 0, H = 0;
+  function size() {
+    const r = splash.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rows = []; for (let y = 22; y < H; y += 26) rows.push({ y, x: Math.random() * -400, sp: .15 + Math.random() * .35, txt: Array.from({ length: 6 }, () => snippets[Math.random() * snippets.length | 0]).join("     ") });
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const col = getComputedStyle(app).getPropertyValue("--cm").trim();
+    ctx.fillStyle = col; ctx.globalAlpha = .35; ctx.font = "12px " + getComputedStyle(app).getPropertyValue("--font-mono");
+    rows.forEach(r => { ctx.fillText(r.txt, r.x, r.y); if (!reduce) { r.x -= r.sp; if (r.x < -1600) r.x = 0; } });
+  }
+  function loop() { if (!splash.hidden) draw(); if (!reduce) requestAnimationFrame(loop); }
+  size(); draw(); loop();
+  addEventListener("resize", () => { size(); draw(); });
+})();
+</script>
+</body>
+</html>
